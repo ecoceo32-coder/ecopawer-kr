@@ -1,6 +1,6 @@
 # 에코파워 ECO+ POWER YSP — 판매·상담 랜딩페이지
 
-- 라이브: https://ecoceo32-coder.github.io/ecopower-kr/
+- 라이브: https://ecoceo32-coder.github.io/ecopawer-kr/
 - 판매 주체: 글로벌씨엔에스 (대표 정주필, 사업자등록번호 211-08-02448)
 - 단일 파일 사이트: `index.html` (CSS·JS 포함, 외부 라이브러리 없음) + `img/` 3장
   - `img/product.webp` (히어로 제품컷), `img/install.webp` (설치 카드), `img/og.jpg` (OG 카드)
