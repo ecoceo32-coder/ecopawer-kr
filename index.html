@@ -138,7 +138,7 @@ header.site.scrolled{background:rgba(6,10,9,.92);border-bottom-color:var(--line)
              radial-gradient(45% 50% at 12% 10%,rgba(20,120,80,.14),transparent 70%);
   pointer-events:none;
 }
-.hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .78fr auto;gap:40px;align-items:center}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;
   color:var(--lime);background:var(--green-soft);border:1px solid rgba(36,224,125,.28);
@@ -174,8 +174,40 @@ header.site.scrolled{background:rgba(6,10,9,.92);border-bottom-color:var(--line)
 }
 .badge-float b{display:block;font-size:15px;color:#fff}
 .badge-float.one{left:-18px;bottom:56px}
-.badge-float.two{right:-14px;top:40px}
+.badge-float.two{right:-10px;top:40px}
 .badge-float i{color:var(--green);font-style:normal;font-weight:800}
+
+/* ---------- hero promo video (9:16 phone frame) ---------- */
+.hero-phone{
+  position:relative;justify-self:center;width:100%;max-width:236px;
+  display:flex;flex-direction:column;align-items:center;gap:11px;
+}
+.hero-phone .phone{
+  position:relative;width:100%;aspect-ratio:9/16;padding:7px;border-radius:30px;
+  background:linear-gradient(165deg,#1d2c26,#080f0c 55%,#0d1713);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 30px 60px rgba(0,0,0,.62),0 0 46px rgba(36,224,125,.14),inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.hero-phone .phone::before{
+  content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);
+  width:34%;height:15px;border-radius:0 0 11px 11px;background:#060b09;
+  border:1px solid rgba(255,255,255,.06);border-top:0;z-index:3;pointer-events:none;
+}
+.hero-phone video{
+  width:100%;height:100%;display:block;object-fit:cover;border-radius:24px;background:#040807;
+}
+.sound-toggle{
+  position:absolute;right:10px;top:31px;z-index:4;
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(4,10,8,.74);color:var(--lime);border:1px solid rgba(36,224,125,.45);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;line-height:1;cursor:pointer;
+  white-space:nowrap;transition:background .2s,color .2s,border-color .2s;
+}
+.sound-toggle:hover{background:rgba(36,224,125,.22)}
+.sound-toggle.on{background:var(--green);color:#04150c;border-color:var(--green)}
+.phone-cap{font-size:11.5px;color:var(--muted2);text-align:center;line-height:1.45;margin:0}
+.phone-cap b{display:block;color:#cfe0d8;font-size:12px;font-weight:800;letter-spacing:-.01em}
 
 /* ---------- sections ---------- */
 section{padding:76px 0}
@@ -471,6 +503,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 @media (max-width:1024px){
   .hero-grid{grid-template-columns:1fr;gap:30px}
   .hero-visual{max-width:520px;margin:0 auto;width:100%}
+  .hero-phone{max-width:240px;margin:0 auto}
   .nav ul{display:none}
   .perf{grid-template-columns:repeat(2,1fr)}
   .perf .card.wide{grid-column:span 2;grid-template-columns:auto 1fr;gap:16px}
@@ -491,6 +524,9 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   .nav .nav-cta .btn-ghost{display:none}
   .hero{padding:20px 0 50px}
   .hero h1{margin:16px 0 14px}
+  .hero-phone{order:2;max-width:216px;margin:4px auto 0}
+  .hero-visual{order:3}
+  .hero-grid{gap:26px}
   .cta-row .btn{flex:1;min-width:150px}
   .perf{grid-template-columns:1fr}
   .perf .card.wide{grid-column:span 1;grid-template-columns:1fr}
@@ -567,6 +603,19 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         </div>
         <div class="badge-float one"><i>8.8.8.</i> 실시간 표시<b>배터리 전압을 숫자로</b></div>
         <div class="badge-float two"><i>12V</i> 시거잭<b>승용·화물·캠핑카</b></div>
+      </div>
+
+      <div class="hero-phone">
+        <div class="phone">
+          <video id="promoVideo" autoplay muted loop playsinline controls preload="metadata"
+                 width="1080" height="1920"
+                 aria-label="에코파워 ECO+ POWER YSP 30초 홍보 영상">
+            <source src="./video/ecopower_promo.mp4" type="video/mp4">
+            브라우저가 동영상을 지원하지 않습니다. <a href="./video/ecopower_promo.mp4">홍보 영상 내려받기</a>
+          </video>
+          <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="홍보 영상 소리 켜기">🔇 소리 켜기</button>
+        </div>
+        <p class="phone-cap"><b>30초 홍보 영상</b>꽂고, 전압 보고, 끝.</p>
       </div>
     </div>
   </section>
@@ -1366,6 +1415,45 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
       }
     });
   });
+
+  /* ---------- 홍보 영상: 음소거 자동재생 + 소리 토글 ---------- */
+  var promoVideo = document.getElementById('promoVideo');
+  var soundToggle = document.getElementById('soundToggle');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (promoVideo) {
+    if (reduceMotion) {
+      promoVideo.removeAttribute('autoplay');
+      try { promoVideo.pause(); } catch(e){}
+    }
+    var syncSound = function(){
+      if (!soundToggle) return;
+      var off = promoVideo.muted || promoVideo.volume === 0;
+      soundToggle.classList.toggle('on', !off);
+      soundToggle.setAttribute('aria-pressed', off ? 'false' : 'true');
+      soundToggle.setAttribute('aria-label', off ? '홍보 영상 소리 켜기' : '홍보 영상 소리 끄기');
+      soundToggle.innerHTML = off ? '🔇 소리 켜기' : '🔊 소리 끄기';
+    };
+    if (soundToggle) {
+      soundToggle.addEventListener('click', function(){
+        if (promoVideo.muted || promoVideo.volume === 0) {
+          promoVideo.muted = false;
+          if (promoVideo.volume === 0) promoVideo.volume = 1;
+          var pp = promoVideo.play();
+          if (pp && pp.catch) pp.catch(function(){});
+        } else {
+          promoVideo.muted = true;
+        }
+        syncSound();
+      });
+    }
+    promoVideo.addEventListener('volumechange', syncSound);
+    syncSound();
+    promoVideo.addEventListener('canplay', function(){
+      if (reduceMotion || !promoVideo.paused) return;
+      var pp = promoVideo.play();
+      if (pp && pp.catch) pp.catch(function(){});
+    }, { once:true });
+  }
 
   /* ---------- header + reveal ---------- */
   var header = document.getElementById('siteHeader');
