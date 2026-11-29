@@ -11,5 +11,5 @@
 - 가격: 1대 187,000원 / 2대 세트 374,000원 / 대량은 상담 후 안내
 
 ## 배포
-`index.html` 과 `img/` 를 `main` 브랜치 루트에 커밋·푸시하면 GitHub Pages가 자동 반영됩니다.
+`index.html` 과 이미지 3장을 `main` 과 `gh-pages` 브랜치에 함께 커밋·푸시하면 GitHub Pages가 자동 반영됩니다(이 저장소의 Pages 소스는 `gh-pages` 브랜치). `bash work/gh-pages/deploy.sh` 가 두 브랜치 푸시와 검증을 한 번에 한다.
 절대경로(`/img/...`) 대신 상대경로(`img/...`)를 쓰므로 서브패스 배포에서도 이미지가 깨지지 않습니다.
