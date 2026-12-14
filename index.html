@@ -1427,9 +1427,10 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 
   function sendOrder(o){
     var fields = {
-      '주문번호':  o.no,
+      '문의 내용': o.option + ' ' + o.qty + '대 · ' + o.total + (o.memo ? ' · ' + o.memo : ''),
       '이름':      o.name,
       '연락처':    o.phone,
+      '주문번호':  o.no,
       '주소':      o.address,
       '옵션':      o.option,
       '수량':      String(o.qty),
