@@ -1139,6 +1139,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   </div>
 </div>
 
+<script src="assets/intake.js?v=20261214a"></script>
 <script>
 (function(){
   "use strict";
@@ -1153,19 +1154,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   var KAKAO_TOAST_TITLE = '카카오톡 ID trans01이 복사되었습니다.';
   var KAKAO_TOAST_BODY  = '카카오톡 > 친구추가 > ID로 추가에서 trans01을 검색해 주문서/문의 내용을 보내주세요.';
 
-  /* 주문 기록: 구글 설문지 접수 (응답은 ecoceo32@gmail.com 설문지에 쌓입니다) */
-  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSez-6kna0rphDBsMu_DHwxFEYEJr9lnHn3hqBISyuTs4w19Ww/formResponse";
-  var FORM_ENTRIES = {
-    order_no: "entry.1428941435",
-    name:     "entry.1719408009",
-    phone:    "entry.16112058",
-    address:  "entry.1676580901",
-    option:   "entry.1919338548",
-    qty:      "entry.808202291",
-    amount:   "entry.909078207",
-    car:      "entry.1205158445",
-    memo:     "entry.1227702192"
-  };
+  /* 주문 기록: 모든 홈페이지 공용 Google Apps Script 웹앱(assets/intake.js)으로 접수됩니다 */
   var OPTION_LABEL = {
     single:  "에코파워 단품",
     duo:     "2대 패밀리·법인 세트",
@@ -1437,25 +1426,18 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   });
 
   function sendOrder(o){
-    var values = {
-      order_no: o.no,
-      name:     o.name,
-      phone:    o.phone,
-      address:  o.address,
-      option:   o.option,
-      qty:      String(o.qty),
-      amount:   o.total,
-      car:      o.car,
-      memo:     o.memo
+    var fields = {
+      '주문번호':  o.no,
+      '이름':      o.name,
+      '연락처':    o.phone,
+      '주소':      o.address,
+      '옵션':      o.option,
+      '수량':      String(o.qty),
+      '금액':      o.total,
+      '차종':      o.car,
+      '요청사항':  o.memo
     };
-    var body = new URLSearchParams();
-    Object.keys(values).forEach(function(k){
-      var v = values[k];
-      if (v && String(v).length) body.append(FORM_ENTRIES[k], v);
-    });
-    return fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body: body })
-      .then(function(){ return true; })
-      .catch(function(){ return false; });
+    return Intake.send('ecopower', '주문 접수', fields);
   }
 
   form.addEventListener('submit', function(e){
